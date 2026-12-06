@@ -56,7 +56,8 @@ export function errorResponse(message: string, status = 400) {
   return jsonResponse({ error: message }, status);
 }
 
-export async function resolveUrl(url: string): Promise<string> {
+
+ export async function resolveUrl(url: string, cookie?: string): Promise<string> {
   let cleanUrl = url.trim();
   if (!/^https?:\/\//i.test(cleanUrl)) {
     cleanUrl = 'https://' + cleanUrl;
@@ -67,13 +68,14 @@ export async function resolveUrl(url: string): Promise<string> {
       method: 'GET',
       redirect: 'manual',
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+        ...(cookie ? { 'Cookie': cookie } : {}),
       },
     });
 
     const location = res.headers.get('location');
     if (location) {
-      return resolveUrl(location);
+      return resolveUrl(location, cookie);
     }
   }
 
