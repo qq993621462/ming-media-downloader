@@ -11,3 +11,6 @@ id = "a201471751f24f05b06ae93649120547"
 
 [browser]
 binding = "MYBROWSER"
+[assets]
+directory = "../dist"
+binding = "ASSETS"
