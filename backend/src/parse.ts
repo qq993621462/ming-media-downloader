@@ -8,7 +8,7 @@ const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
 const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
 
 export async function parseMediaUrl(url: string, env: Env): Promise<MediaResult> {
-  const resolvedUrl = await resolveUrl(url);
+  const resolvedUrl = await resolveUrl(url, env.XHS_COOKIE);
   const parsedUrl = new URL(resolvedUrl);
   const host = parsedUrl.hostname.toLowerCase();
 
@@ -29,9 +29,8 @@ async function refreshCache(resolvedUrl: string, env: Env, cacheKey: string): Pr
     console.error('Background cache refresh failed:', err);
   }
 }
-
 export async function parseWithCache(url: string, env: Env, ctx: ExecutionContext): Promise<MediaResult> {
-  const resolvedUrl = await resolveUrl(url);
+  const resolvedUrl = await resolveUrl(url, env.XHS_COOKIE);
   const cacheKey = getCacheKey(resolvedUrl);
 
   if (!cacheKey) {
