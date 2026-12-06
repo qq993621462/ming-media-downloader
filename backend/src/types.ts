@@ -2,6 +2,7 @@ export interface Env {
   MMD_CACHE: KVNamespace;
   ASSETS: Fetcher;
   MYBROWSER?: unknown;
+  XHS_COOKIE?: string;
 }
 
 export type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
