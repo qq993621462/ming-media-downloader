@@ -1,7 +1,7 @@
 name = "ming-media-downloader-api"
 main = "src/index.ts"
-compatibility_date = "2024-01-01"
-
+compatibility_date = "2026-12-07"
+compatibility_flags = ["nodejs_compat"]
 # Cache storage for /api/parse results.
 # Create the namespace with: wrangler kv namespace create "MMD_CACHE"
 # Then paste the returned id below.
